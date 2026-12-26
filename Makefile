@@ -17,7 +17,7 @@ SHELL := /bin/bash
 
 # Local configuration (override on the command line as needed)
 PLUGIN_DIR     ?= ../sourcelume-tooling/plugins/sourcelume-python-plugin
-SOURCELUME_SPEC ?= /private/tmp/wt-model
+SOURCELUME_SPEC ?= ../sourcelume-spec
 REGISTRY_DIR   ?= ../sourcelume-registry/sourcelume-registry-distribution-atlas
 REGISTRY_PG_DIR ?= ../sourcelume-registry/sourcelume-registry-distribution-postgres
 REGISTRY_PG_DB ?= ../sourcelume-registry/dev-support/docker-compose.postgres.yml
