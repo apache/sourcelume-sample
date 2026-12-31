@@ -35,8 +35,9 @@ This repo is pure Python (`uv`); there is no Maven build here.
   writes `model/provenance-record.json` (born from this run, not
   hand-authored).
 - `SOURCELUME_SPEC=/path/to/sourcelume-spec uv run python
-  scripts/validate-records.py` — validate both records against the
-  spec's JSON Schema and SHACL shapes. This is the real gate.
+  scripts/validate-records.py` — validate the two demo records and the
+  static examples against the spec's JSON Schema and SHACL shapes. This
+  is the real gate.
 - `make demo` — the five-step local story (train, records, validation).
   `make demo-postgres` adds the registry round-trip on the default
   PostgreSQL distribution (Docker only); `make demo-atlas` adds it on the

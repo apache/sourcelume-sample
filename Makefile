@@ -34,7 +34,7 @@ train:
 	uv run python src/train.py
 
 # Spec-side validation (JSON Schema + SHACL), reusing the spec's own validator.
-# Needs SOURCELUME_SPEC at the model-usage-record (PR #10) state or later.
+# Needs SOURCELUME_SPEC at the language/derivation fields (PR #17) state or later.
 validate-records:
 	SOURCELUME_SPEC=$(SOURCELUME_SPEC) uv run python scripts/validate-records.py
 
