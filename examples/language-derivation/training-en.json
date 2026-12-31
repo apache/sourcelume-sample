@@ -1,0 +1,24 @@
+{
+  "@context": "https://sourcelume.apache.org/context/0.0.1/sourcelume.jsonld",
+  "id": "https://sourcelume.apache.org/records/sample/language-derivation/training-en",
+  "type": "TrainingProvenanceRecord",
+  "identifier": "https://example.org/models/illustrative-en",
+  "name": "Illustrative English model (fictitious)",
+  "version": "v1",
+  "creator": [
+    {
+      "type": "schema:Organization",
+      "name": "Apache Sourcelume sample",
+      "role": "originator"
+    }
+  ],
+  "created": "2026-12-30T00:00:00Z",
+  "disclosure": "complete",
+  "trainingData": [
+    {
+      "dataset": "https://sourcelume.apache.org/records/sample/language-derivation/derived-en",
+      "inLanguage": ["en"]
+    }
+  ],
+  "note": "Static spec example only; no model training was run. Demonstrates trainingData[].inLanguage on the derived English record. Unsigned producer claim."
+}

@@ -18,7 +18,7 @@
 SHACL), reusing the spec's own validator.
 
 SOURCELUME_SPEC must point at a sourcelume-spec checkout that includes the
-TrainingProvenanceRecord type (spec main since PR #10). There is no default:
+inLanguage and wasDerivedFrom fields (spec main since PR #17). There is no default:
 point it at your local checkout, e.g. SOURCELUME_SPEC=../sourcelume-spec.
 """
 
@@ -46,6 +46,9 @@ import validate as spec_validate  # noqa: E402
 RECORDS = [
     BASE / "data" / "provenance-record.json",
     BASE / "model" / "provenance-record.json",
+    BASE / "examples" / "language-derivation" / "source-fi.json",
+    BASE / "examples" / "language-derivation" / "derived-en.json",
+    BASE / "examples" / "language-derivation" / "training-en.json",
 ]
 
 
@@ -55,7 +58,12 @@ def main() -> int:
     ok = True
     for record in RECORDS:
         if not record.is_file():
-            print(f"SKIP {record.name}: not generated yet (run `make train` first)")
+            # Only the model record is generated; every other record is committed.
+            if record.parent == BASE / "model":
+                print(f"SKIP {record.name}: not generated yet (run `make train` first)")
+            else:
+                print(f"FAIL {record.relative_to(BASE)}: missing")
+                ok = False
             continue
         record_type = json.loads(record.read_text()).get("type", "ProvenanceRecord")
         validator = spec_validate.load_validator(record_type)
